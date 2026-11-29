@@ -1,0 +1,161 @@
+{
+  "models": [
+    {
+      "id": "qwen3-27b",
+      "provider": "ollama",
+      "model": "qwen3.8:27b",
+      "base_url": "http://127.0.0.1:11434",
+      "roles": [
+        "planner",
+        "verifier",
+        "executor"
+      ],
+      "enabled": true,
+      "priority": 10,
+      "role_priority": {
+        "verifier": 90,
+        "executor": 30
+      },
+      "options": {
+        "num_ctx": 16384,
+        "temperature": 0.3
+      },
+      "think": false,
+      "timeout_s": 3600,
+      "cost": {},
+      "note": "the coordinating local model: plans rounds; the last verifier and the second executor"
+    },
+    {
+      "id": "coder-14b",
+      "provider": "ollama",
+      "model": "qwen2.5-coder:14b",
+      "base_url": "http://127.0.0.1:11434",
+      "roles": [
+        "executor"
+      ],
+      "enabled": true,
+      "priority": 20,
+      "options": {
+        "num_ctx": 16384,
+        "temperature": 0.2
+      },
+      "think": false,
+      "timeout_s": 3600,
+      "cost": {},
+      "note": "writes the Python trials, Lean helpers and candidate edits"
+    },
+    {
+      "id": "web-claude",
+      "provider": "browser",
+      "model": "claude.ai web chat",
+      "site": "claude",
+      "roles": [
+        "verifier",
+        "finalizer"
+      ],
+      "enabled": false,
+      "priority": 20,
+      "timeout_s": 900,
+      "cost": {},
+      "note": "claude web chat driven in your signed-in browser; off until you enable it (read the site's terms first: docs/WEB-CHAT.md)"
+    },
+    {
+      "id": "web-chatgpt",
+      "provider": "browser",
+      "model": "chatgpt.com web chat",
+      "site": "chatgpt",
+      "roles": [
+        "verifier",
+        "finalizer"
+      ],
+      "enabled": false,
+      "priority": 21,
+      "timeout_s": 900,
+      "cost": {},
+      "note": "chatgpt web chat driven in your signed-in browser; off until you enable it (read the site's terms first: docs/WEB-CHAT.md)"
+    },
+    {
+      "id": "web-venice",
+      "provider": "browser",
+      "model": "venice.ai web chat",
+      "site": "venice",
+      "roles": [
+        "verifier",
+        "finalizer"
+      ],
+      "enabled": false,
+      "priority": 22,
+      "timeout_s": 900,
+      "cost": {},
+      "note": "venice web chat driven in your signed-in browser; off until you enable it (read the site's terms first: docs/WEB-CHAT.md)"
+    },
+    {
+      "id": "claude-api",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "base_url": "https://api.anthropic.com",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "roles": [
+        "verifier",
+        "finalizer"
+      ],
+      "enabled": false,
+      "priority": 30,
+      "timeout_s": 600,
+      "cost": {
+        "input_usd_per_mtok": 4.0,
+        "output_usd_per_mtok": 20.0
+      },
+      "note": "Claude through the Anthropic API; set ANTHROPIC_API_KEY and enable"
+    },
+    {
+      "id": "openai-api",
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "roles": [
+        "verifier",
+        "finalizer"
+      ],
+      "enabled": false,
+      "priority": 31,
+      "timeout_s": 600,
+      "cost": {},
+      "note": "OpenAI through its API; set OPENAI_API_KEY, pick a model from Ask the endpoints, enable"
+    },
+    {
+      "id": "venice-api",
+      "provider": "openai",
+      "model": "zai-org-glm-5",
+      "base_url": "https://api.venice.ai/api/v1",
+      "api_key_env": "VENICE_API_KEY",
+      "roles": [
+        "verifier",
+        "finalizer"
+      ],
+      "enabled": false,
+      "priority": 32,
+      "timeout_s": 600,
+      "cost": {
+        "input_usd_per_mtok": 0.7,
+        "output_usd_per_mtok": 2.8
+      },
+      "note": "venice.ai through its OpenAI-compatible API; set VENICE_API_KEY, pick a model from Ask the endpoints, enable"
+    },
+    {
+      "id": "web-chat",
+      "provider": "relay",
+      "model": "any web chat, by hand",
+      "roles": [
+        "verifier",
+        "finalizer"
+      ],
+      "enabled": false,
+      "priority": 40,
+      "timeout_s": 3600,
+      "cost": {},
+      "note": "a prompt you paste into a web chat yourself; the answer comes back through the Relay plate"
+    }
+  ]
+}

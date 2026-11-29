@@ -1,0 +1,54 @@
+{
+  "_comment": "Copied to config/dragonslayer.json on the first start. The canvas Setup plate (press S) edits the common settings and checks the host; every other setting has a default (python/dragonslayer/config.py), and an unknown key is refused. Paths take ~. An empty fork means <handle>/pequalnp-proofs.",
+  "handle": "",
+  "fork": "",
+  "upstream": "open-goat/pequalnp-proofs",
+  "desk_url": "https://pequalnp.com/desk",
+  "repo": "~/pequalnp-proofs",
+  "state_dir": "~/.local/state/dense-dragonslayer",
+  "models_file": "config/models.json",
+  "operator_note": "",
+  "lease": {
+    "beat_interval_s": 600,
+    "poll_interval_s": 180,
+    "max_hours": 5.8,
+    "hard": false
+  },
+  "round": {
+    "executor_steps": 14,
+    "lean_timeout_s": 600,
+    "candidate_timeout_s": 1200,
+    "python_timeout_s": 60,
+    "shell_timeout_s": 120
+  },
+  "verify": {
+    "required": 1,
+    "run_upstream_checker": true,
+    "node": "node"
+  },
+  "publish": {
+    "auto_push": false,
+    "commit_email": "",
+    "repo_sync": "ff",
+    "cache_get": true
+  },
+  "sandbox": {
+    "landlock": "auto",
+    "network": "none",
+    "memory_mb": 4096,
+    "cpu_s": 300
+  },
+  "sched": {
+    "libdense_sched": "auto",
+    "library": "",
+    "remote_calls_per_hour": 60
+  },
+  "alerts": {
+    "notify_send": true,
+    "tone": true
+  },
+  "ollama": {
+    "base_url": "http://127.0.0.1:11434",
+    "keep_alive": "30m"
+  }
+}

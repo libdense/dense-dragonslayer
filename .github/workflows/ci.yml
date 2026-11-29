@@ -1,0 +1,63 @@
+# The worker's tests, the canvas's client tests and its build, on every push and pull request.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  worker:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Allow unprivileged user namespaces (the sandbox under test needs them)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Check ASCII
+        run: make check-ascii
+      - name: Worker tests
+        run: make test-python
+      - name: pyflakes
+        run: pip install pyflakes && python -m pyflakes python/dragonslayer/*.py scripts/*.py tests/*.py
+
+  canvas:
+    runs-on: ubuntu-24.04
+    env:
+      SDL_VERSION: release-3.2.24
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config libfreetype-dev libx11-dev libxext-dev \
+            libgl1-mesa-dev libegl1-mesa-dev libgles2-mesa-dev
+      - name: Cache SDL3
+        id: sdl
+        uses: actions/cache@v4
+        with:
+          path: ~/sdl3
+          key: sdl3-${{ env.SDL_VERSION }}-ubuntu-24.04
+      - name: Build SDL3
+        if: steps.sdl.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch "$SDL_VERSION" https://github.com/libsdl-org/SDL.git /tmp/sdl
+          cmake -S /tmp/sdl -B /tmp/sdl/build -DCMAKE_BUILD_TYPE=Release -DSDL_TESTS=OFF -DCMAKE_INSTALL_PREFIX="$HOME/sdl3"
+          cmake --build /tmp/sdl/build -j4
+          cmake --install /tmp/sdl/build
+      - name: Build the canvas and run the client tests
+        run: |
+          export PKG_CONFIG_PATH="$HOME/sdl3/lib/pkgconfig" LD_LIBRARY_PATH="$HOME/sdl3/lib"
+          make gui test-client
+      - name: Sanitizer build and client tests
+        run: |
+          export PKG_CONFIG_PATH="$HOME/sdl3/lib/pkgconfig" LD_LIBRARY_PATH="$HOME/sdl3/lib"
+          make BUILD=build-asan OPT="-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer" \
+            LDFLAGS="-fsanitize=address,undefined" gui test-client

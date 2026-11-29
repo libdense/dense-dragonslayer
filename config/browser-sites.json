@@ -1,0 +1,94 @@
+{
+  "_comment": "Site adapters for the browser-driven web chats (python/dragonslayer/browser.py has the built-in defaults; entries here override them by name). Selectors are CSS, tried in order; an empty list falls back to generic heuristics. When a site changes its page, fix the selectors here: browser probe SITE says which ones match. model_picker opens the site's model menu: List models reads its options, and a browser model's chat_model is chosen in it before each chat.",
+  "sites": {
+    "claude": {
+      "label": "claude.ai",
+      "url": "https://claude.ai/new",
+      "composer": [
+        "div.ProseMirror[contenteditable='true']",
+        "div[contenteditable='true']",
+        "textarea"
+      ],
+      "send": [
+        "button[aria-label='Send message']",
+        "button[aria-label*='Send']",
+        "button[type='submit']"
+      ],
+      "busy": [
+        "button[aria-label='Stop response']",
+        "button[aria-label*='Stop']"
+      ],
+      "reply": [
+        "div.font-claude-message",
+        "[data-testid='assistant-message']",
+        "div[data-is-streaming]"
+      ],
+      "login_url": [
+        "https://claude.ai/login"
+      ],
+      "model_picker": [
+        "button[data-testid='model-selector-dropdown']",
+        "button[aria-label*='model' i]",
+        "[data-testid*='model-selector' i]"
+      ]
+    },
+    "chatgpt": {
+      "label": "chatgpt.com",
+      "url": "https://chatgpt.com/",
+      "composer": [
+        "#prompt-textarea",
+        "div[contenteditable='true']",
+        "textarea"
+      ],
+      "send": [
+        "button[data-testid='send-button']",
+        "button[aria-label*='Send']",
+        "button[type='submit']"
+      ],
+      "busy": [
+        "button[data-testid='stop-button']",
+        "button[aria-label*='Stop']"
+      ],
+      "reply": [
+        "[data-message-author-role='assistant']"
+      ],
+      "login_url": [
+        "https://chatgpt.com/auth",
+        "https://auth.openai.com"
+      ],
+      "model_picker": [
+        "button[data-testid='model-switcher-dropdown-button']",
+        "button[aria-label*='model' i]",
+        "[data-testid*='model-switcher' i]"
+      ]
+    },
+    "venice": {
+      "label": "venice.ai",
+      "url": "https://venice.ai/chat",
+      "composer": [
+        "textarea",
+        "div[contenteditable='true']"
+      ],
+      "send": [
+        "button[aria-label*='Send']",
+        "button[type='submit']"
+      ],
+      "busy": [
+        "button[aria-label*='Stop']"
+      ],
+      "reply": [
+        "[data-role='assistant']",
+        "[data-message-role='assistant']",
+        "article"
+      ],
+      "login_url": [
+        "https://venice.ai/sign-in"
+      ],
+      "model_picker": [
+        "button[aria-label*='model' i]",
+        "[data-testid*='model' i]",
+        "button[class*='model' i]"
+      ]
+    }
+  }
+}

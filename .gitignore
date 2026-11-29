@@ -1,0 +1,26 @@
+# build output
+/build/
+/build-*/
+*.o
+*.a
+*.so
+
+# the worker's state (state_dir) when kept beside the tree, and local settings
+/state/
+/state-*/
+/config/dragonslayer.json
+/config/models.json
+/config/local*.json
+
+# release files (make dist writes the zip beside the tree; the manifest is
+# generated into the zip, not kept in the repository)
+/dist/
+/SOURCE_MANIFEST.json
+*.zip
+*.tar.xz
+
+# Python and core dumps
+__pycache__/
+*.pyc
+/core
+/core.*
